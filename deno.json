@@ -1,0 +1,10 @@
+{
+  "nodeModulesDir": "auto",
+  "tasks": {
+    "dev": "deno run --allow-net --allow-env --allow-read --env-file src/main.ts"
+  },
+  "imports": {
+    "discord.js": "npm:discord.js@^14.27.0",
+    "dotenv": "npm:dotenv@^17.4.2"
+  }
+}
