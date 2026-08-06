@@ -1,7 +1,7 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "dev": "deno run --allow-net --allow-env --allow-read --env-file src/main.ts"
+    "dev": "deno run --allow-net --allow-env --allow-read --env-file --unstable-kv src/main.ts"
   },
   "imports": {
     "discord.js": "npm:discord.js@^14.27.0",

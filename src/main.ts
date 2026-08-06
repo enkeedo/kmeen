@@ -4,7 +4,8 @@ import { Client, GatewayIntentBits } from "discord.js";
 
 import { loadCommands } from "./handlers/commands.ts";
 import { loadEvents } from "./handlers/events.ts";
-
+import { getAllEnabledGuilds } from "./utils/db.ts";
+import { createHoneypot } from "./utils/createHoneypot.ts";
 const client = new Client({
   intents: [
     GatewayIntentBits.Guilds,
@@ -47,5 +48,10 @@ client.on("messageCreate", async (message) => {
 });
 
 await loadEvents(client);
-
+Deno.cron("recreate honeypots", "0 0 * * *", async () => {
+  const guildIds = await getAllEnabledGuilds();
+  for (const guildId of guildIds) {
+    await createHoneypot(client, guildId);
+  }
+});
 await client.login(Deno.env.get("DISCORD_TOKEN"));
